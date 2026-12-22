@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello, World!</title>
+  <style>
+    :root {
+      --bg-1: #0b1021;
+      --bg-2: #161d3a;
+      --accent: #6ee7ff;
+      --accent-2: #a78bfa;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, var(--bg-2), var(--bg-1) 70%);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    canvas#stars {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    main.card {
+      position: relative;
+      z-index: 1;
+      width: min(92vw, 560px);
+      padding: 2.75rem 2.25rem;
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(110, 231, 255, 0.12);
+      border: 1px solid rgba(110, 231, 255, 0.25);
+      margin-bottom: 1.25rem;
+    }
+
+    h1#greeting {
+      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2), #f472b6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    h1#greeting.fade {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    p#lang {
+      margin-top: 0.75rem;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      margin-top: 2rem;
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 0.75rem 1.35rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    button.primary {
+      color: #0b1021;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      box-shadow: 0 8px 24px rgba(110, 231, 255, 0.25);
+    }
+
+    button.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(110, 231, 255, 0.35);
+    }
+
+    button.secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    button.secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .counter {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <main class="card">
+    <span class="badge">fuanqi666 / hello-world</span>
+    <h1 id="greeting">Hello, World!</h1>
+    <p id="lang">English</p>
+
+    <div class="controls">
+      <button class="primary" id="nextBtn">Next Greeting ✨</button>
+      <button class="secondary" id="autoBtn">Auto Cycle: ON</button>
+    </div>
+
+    <div class="counter">Greetings waved: <strong id="count">1</strong></div>
+  </main>
+
+  <script>
+    const greetings = [
+      { text: "Hello, World!", lang: "English" },
+      { text: "你好，世界！", lang: "中文 (Chinese)" },
+      { text: "こんにちは、世界！", lang: "日本語 (Japanese)" },
+      { text: "안녕하세요, 세계!", lang: "한국어 (Korean)" },
+      { text: "Bonjour, le monde !", lang: "Français (French)" },
+      { text: "¡Hola, Mundo!", lang: "Español (Spanish)" },
+      { text: "Hallo, Welt!", lang: "Deutsch (German)" },
+      { text: "Ciao, Mondo!", lang: "Italiano (Italian)" },
+      { text: "Olá, Mundo!", lang: "Português (Portuguese)" },
+      { text: "Привет, мир!", lang: "Русский (Russian)" },
+    ];
+
+    const greetingEl = document.getElementById("greeting");
+    const langEl = document.getElementById("lang");
+    const countEl = document.getElementById("count");
+    const nextBtn = document.getElementById("nextBtn");
+    const autoBtn = document.getElementById("autoBtn");
+
+    let index = 0;
+    let count = 1;
+    let autoPlay = true;
+
+    function showNext() {
+      greetingEl.classList.add("fade");
+      setTimeout(() => {
+        index = (index + 1) % greetings.length;
+        count += 1;
+        greetingEl.textContent = greetings[index].text;
+        langEl.textContent = greetings[index].lang;
+        countEl.textContent = count;
+        greetingEl.classList.remove("fade");
+      }, 220);
+    }
+
+    nextBtn.addEventListener("click", showNext);
+
+    let timer = setInterval(showNext, 3500);
+    autoBtn.addEventListener("click", () => {
+      autoPlay = !autoPlay;
+      autoBtn.textContent = `Auto Cycle: ${autoPlay ? "ON" : "OFF"}`;
+      if (autoPlay) {
+        timer = setInterval(showNext, 3500);
+      } else {
+        clearInterval(timer);
+      }
+    });
+
+    // Subtle animated starfield background
+    const canvas = document.getElementById("stars");
+    const ctx = canvas.getContext("2d");
+    let stars = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        speed: Math.random() * 0.35 + 0.1,
+        alpha: Math.random() * 0.7 + 0.25,
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        s.y -= s.speed;
+        if (s.y < 0) {
+          s.y = canvas.height;
+          s.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(186, 230, 253, ${s.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    draw();
+  </script>
+</body>
+</html>
