@@ -1,0 +1,40 @@
+name: Polyglot Hello World CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Build & Test All Languages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Python unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Run Python CLI demo
+        run: python3 hello.py --all --no-banner
+
+      - name: Run Node.js example
+        run: node hello.js "GitHub Actions"
+
+      - name: Run Bash example
+        run: bash examples/hello.sh "GitHub Actions"
+
+      - name: Run Go example
+        run: go run examples/hello.go "GitHub Actions"
+
+      - name: Compile and run Rust example
+        run: |
+          rustc examples/hello.rs -o /tmp/hello_rs
+          /tmp/hello_rs "GitHub Actions"
+
+      - name: Compile and run C example
+        run: |
+          gcc -Wall -Wextra examples/hello.c -o /tmp/hello_c
+          /tmp/hello_c "GitHub Actions"
