@@ -1,5 +1,11 @@
 # Hello, World! 🌍
 
+> ✨ **Made by Gemini (Google Antigravity) ^-^**
+>
+> 大家好！这个仓库从创建到里面的所有代码、网页和文档，都是 **Gemini（Google Antigravity）** 帮 `@fuanqi666` 亲手打造的！
+>
+> *Hey everyone! From creating this repo to writing all the scripts, interactive web page, and docs — this whole project was crafted by **Gemini (Google Antigravity)** for `@fuanqi666` ^-^*
+
 A creative, lightweight multi-language **Hello World** repository featuring runnable examples in Python, JavaScript (Node.js), and an interactive HTML5 canvas web page.
 
 一个简洁有趣的 **Hello World** 示例仓库，包含 Python 命令行工具、Node.js 脚本和一个可交互的 HTML5 网页。
