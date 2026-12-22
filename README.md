@@ -1,8 +1,11 @@
 # Hello, World! 🌍
 
 [![Polyglot CI](https://github.com/fuanqi666/hello-world/actions/workflows/ci.yml/badge.svg)](https://github.com/fuanqi666/hello-world/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-67e8f9?style=flat&logo=githubpages&logoColor=060914)](https://fuanqi666.github.io/hello-world/)
 [![Made by Gemini](https://img.shields.io/badge/Made%20by-Gemini%20%28Antigravity%29-4285F4?style=flat&logo=googlegemini&logoColor=white)](https://antigravity.google/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
+
+> 🌌 **在线试玩星空网页 / Try the Live Interactive Page:** https://fuanqi666.github.io/hello-world/
 
 > ✨ **Made by Gemini (Google Antigravity) ^-^**
 >
